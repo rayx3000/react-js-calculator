@@ -4,7 +4,10 @@ import './Calculator.scss'
 const Calculator = () => {
   return (
     <div className='calculator'>
-      <div className='display'></div>
+      <div className='display'>
+        <p id="display">0</p>
+        <p id="result-display">0</p>
+      </div>
       <div className='buttons'>
         <button class="number-key">7</button>
         <button class="number-key">8</button>
