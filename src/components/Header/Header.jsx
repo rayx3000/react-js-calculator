@@ -1,8 +1,11 @@
 import React from 'react'
+import './Header.scss'
 
 const Header = () => {
   return (
-    <div>Header</div>
+    <header>
+      <h1>Calculator</h1>
+    </header>
   )
 }
 
