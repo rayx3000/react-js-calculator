@@ -2,26 +2,26 @@ import { useEffect, useState } from 'react'
 import './Calculator.scss'
 
 const keys = [
-  { label: 'C', value: 'clear', className: 'key', ariaLabel: 'Clear' },
-  { label: '⌫', value: 'delete', className: 'key', ariaLabel: 'Backspace' },
-  { label: '%', value: '%', className: 'key' },
-  { label: '^', value: '^', className: 'key' },
-  { label: '7', value: '7', className: 'number-key' },
-  { label: '8', value: '8', className: 'number-key' },
-  { label: '9', value: '9', className: 'number-key' },
-  { label: '/', value: '/', className: 'key' },
-  { label: '4', value: '4', className: 'number-key' },
-  { label: '5', value: '5', className: 'number-key' },
-  { label: '6', value: '6', className: 'number-key' },
-  { label: '*', value: '*', className: 'key' },
-  { label: '1', value: '1', className: 'number-key' },
-  { label: '2', value: '2', className: 'number-key' },
-  { label: '3', value: '3', className: 'number-key' },
-  { label: '-', value: '-', className: 'key' },
-  { label: '.', value: '.', className: 'key' },
-  { label: '0', value: '0', className: 'number-key' },
-  { label: '=', value: 'equals', className: 'key' },
-  { label: '+', value: '+', className: 'key' },
+  { label: 'C', value: 'clear', className: 'key', ariaLabel: 'Clear', style: { color: 'red' } },
+  { label: '⌫', value: 'delete', className: 'key', ariaLabel: 'Backspace', style: { color: 'red' } },
+  { label: '%', value: '%', className: 'key', style: { color: 'orange' } },
+  { label: '^', value: '^', className: 'key', style: { color: 'blue' } },
+  { label: '7', value: '7', className: 'number-key', style: { color: 'black' } },
+  { label: '8', value: '8', className: 'number-key', style: { color: 'black' } },
+  { label: '9', value: '9', className: 'number-key', style: { color: 'black' } },
+  { label: '/', value: '/', className: 'key', style: { color: 'black' } },
+  { label: '4', value: '4', className: 'number-key', style: { color: 'black' } },
+  { label: '5', value: '5', className: 'number-key', style: { color: 'black' } },
+  { label: '6', value: '6', className: 'number-key', style: { color: 'black' } },
+  { label: '*', value: '*', className: 'key', style: { color: 'black' } },
+  { label: '1', value: '1', className: 'number-key', style: { color: 'black' } },
+  { label: '2', value: '2', className: 'number-key', style: { color: 'black' } },
+  { label: '3', value: '3', className: 'number-key', style: { color: 'black' } },
+  { label: '-', value: '-', className: 'key', style: { color: 'black' } },
+  { label: '.', value: '.', className: 'key', style: { color: 'black' } },
+  { label: '0', value: '0', className: 'number-key', style: { color: 'black' } },
+  { label: '=', value: 'equals', className: 'key', style: { color: 'green' } },
+  { label: '+', value: '+', className: 'key', style: { color: 'black' } },
 ]
 
 const calculate = (expression) => {
@@ -225,13 +225,15 @@ const Calculator = () => {
         <p id="result-display">{hasError ? 'Error' : preview(expression) || ' '}</p>
       </div>
       <div className="buttons">
-        {keys.map(({ label, value, className, ariaLabel }) => (
+        {keys.map(({ label, value, className, ariaLabel, style }) => (
           <button
             key={value}
             type="button"
             className={className}
             aria-label={ariaLabel ?? label}
             onClick={() => handleKey(value)}
+            style={style}
+
           >
             {label}
           </button>
